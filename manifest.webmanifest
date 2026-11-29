@@ -1,0 +1,1 @@
+{"name": "Gaïrus — votre employé IA", "short_name": "Gaïrus", "start_url": "/", "display": "standalone", "background_color": "#1e1b4b", "theme_color": "#7c3aed", "icons": [{"src": "/gairus-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/gairus-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}

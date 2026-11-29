@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zyrvion.app",
+      "sha256_cert_fingerprints": [
+        "94:93:80:D8:01:9F:8D:2C:07:20:18:61:04:1C:00:B2:F9:E0:8E:A1:3E:43:F4:FF:BB:37:80:00:AC:8D:F2:7D",
+        "4B:45:EF:85:55:F4:68:8F:CF:C7:8A:A0:20:5A:9B:9A:65:DE:B1:7F:72:28:A6:4A:0A:58:CB:9E:7C:59:0C:3E"
+      ]
+    }
+  }
+]

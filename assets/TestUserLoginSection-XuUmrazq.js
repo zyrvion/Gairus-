@@ -1,0 +1,1 @@
+import{r as t}from"./index-qEkImqZw.js";import{g as o}from"./convexClient-B5hrGwjM.js";import"./SpaceAuthAppRoutes-BoYWfdvu.js";function g(){const{signIn:r}=o(),[s,e]=t.useState(!1),[n,i]=t.useState("");return null}export{g as T};

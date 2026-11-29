@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr" translate="no" class="gairus">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <title>Gaïrus — votre employé IA</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- PWA : rend l'app installable (Chrome/Android exige un manifest lié) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#F7F4EF" />
+    <meta name="description" content="Gaïrus, votre employé IA : il écrit, crée des applis et des sites, des vidéos, des images et de la musique, et retient tout.">
+
+    <!-- iOS : « Ajouter à l'écran d'accueil » (Safari) -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Gaïrus" />
+    <!-- ZYRVION: neutralise la Vercel Toolbar injectée à l'edge (jamais visible pour les clients) -->
+    <style>
+      vercel-live-feedback { display: none !important; }
+    </style>
+    <script>
+      (function () {
+        var kill = function (root) {
+          try {
+            root.querySelectorAll('vercel-live-feedback, script[src*="vercel.live"]').forEach(function (n) { n.remove(); });
+          } catch (e) {}
+        };
+        new MutationObserver(function () { kill(document); }).observe(document.documentElement, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', function () { kill(document); });
+      })();
+    </script>
+    <script defer src="/carte-3d/launcher.js"></script>
+    <script type="module" crossorigin src="/assets/index-qEkImqZw.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CPUdWv4W.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
