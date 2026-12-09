@@ -1,1 +1,0 @@
-import{h as s,j as r}from"./index-1wskTZFO.js";function x({fallback:e,className:o,children:a,label:i}){const t=s(),n=()=>{(window.history.state?.idx??0)>0?t(-1):t(e,{replace:!0})};return r.jsx("button",{type:"button",onClick:n,className:o,"aria-label":i??"Retour",children:a})}export{x as B};
