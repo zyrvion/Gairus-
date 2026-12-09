@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fr" translate="no" class="gairus">
+<html lang="fr" translate="no">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
     <meta name="google" content="notranslate" />
-    <title>Gaïrus — votre employé IA</title>
+    <title>Zyrvion — Tout circule. Tout arrive.</title>
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,15 +14,15 @@
 
     <!-- PWA : rend l'app installable (Chrome/Android exige un manifest lié) -->
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#F7F4EF" />
-    <meta name="description" content="Gaïrus, votre employé IA : il écrit, crée des applis et des sites, des vidéos, des images et de la musique, et retient tout.">
+    <meta name="theme-color" content="#FAFAF7" />
+    <meta name="description" content="Commande, mange, fais-toi livrer à Bobo. Boutiques, restaurants, services et livraison — tout dans une seule app." />
 
     <!-- iOS : « Ajouter à l'écran d'accueil » (Safari) -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Gaïrus" />
+    <meta name="apple-mobile-web-app-title" content="ZYRVION" />
     <!-- ZYRVION: neutralise la Vercel Toolbar injectée à l'edge (jamais visible pour les clients) -->
     <style>
       vercel-live-feedback { display: none !important; }
@@ -38,9 +38,64 @@
         document.addEventListener('DOMContentLoaded', function () { kill(document); });
       })();
     </script>
+    <script>
+      // ZYRVION app native (Capacitor) : ferme l'écran de démarrage (logo Z).
+      // Sans cet appel, l'app Play Store 2.0.0 reste bloquée sur le logo.
+      (function () {
+        var tries = 0;
+        var hide = function () {
+          try {
+            var cap = window.Capacitor;
+            var splash = cap && cap.Plugins && cap.Plugins.SplashScreen;
+            if (splash && splash.hide) { splash.hide({ fadeOutDuration: 200 }); return true; }
+          } catch (e) {}
+          return false;
+        };
+        var loop = function () {
+          hide();
+          if (++tries < 40) setTimeout(loop, 250);
+        };
+        var ping = function () {};
+        ping('head');
+        window.addEventListener('load', function () { ping('load'); });
+        window.addEventListener('error', function (e) { ping('error', String(e && e.message).slice(0, 300) + ' @' + (e && e.filename) + ':' + (e && e.lineno)); });
+        window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; ping('reject', String(r && (r.stack || r.message) || r).slice(0, 600)); });
+        setTimeout(function () {
+          try {
+            var cap = window.Capacitor || {};
+            var heads = (cap.PluginHeaders || []).map(function (h) { return h.name + ':' + (h.methods || []).map(function (m) { return m.name; }).join('/'); }).join(',');
+            var std = {};
+            var extra = Object.keys(window).filter(function (k) { return /native|bridge|android|zyrv|cap|splash/i.test(k); }).join(',');
+            ping('diag', ('H=' + heads + ' | W=' + extra + ' | vis=' + document.visibilityState + ' ' + innerWidth + 'x' + innerHeight).slice(0, 1500));
+            var sp = cap.Plugins && cap.Plugins.SplashScreen;
+            if (sp) sp.hide().then(function () { ping('hide-ok'); }, function (e) { ping('hide-err', String(e && (e.message || e)).slice(0, 300)); });
+          } catch (e) { ping('diag-err', String(e)); }
+        }, 3000);
+        setTimeout(function () {
+          try {
+            var c = window.__zyConvex;
+            var st = c && c.connectionState ? JSON.stringify(c.connectionState()) : 'no-client';
+            var keys = [];
+            try { for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { keys.push('ls-err'); }
+            ping('conv', ('S=' + st + ' | K=' + keys.join(',') + ' | url=' + (c && (c.url || c.address))).slice(0, 1500));
+            var u = (c && (c.url || c.address)) ? (c.url || c.address).replace(/^http/, 'ws') + '/api/1.31.0/sync' : null;
+            if (u) {
+              var ws = new WebSocket(u);
+              var t0 = Date.now();
+              ws.onopen = function () { ping('ws-open', String(Date.now() - t0)); ws.close(); };
+              ws.onerror = function () { ping('ws-error', String(Date.now() - t0)); };
+            }
+          } catch (e) { ping('conv-err', String(e)); }
+        }, 8000);
+        setTimeout(function () { ping('5s', document.getElementById('root') && document.getElementById('root').children.length ? 'root-ok' : 'root-empty'); }, 5000);
+        loop();
+        document.addEventListener('DOMContentLoaded', hide);
+        window.addEventListener('load', hide);
+      })();
+    </script>
     <script defer src="/carte-3d/launcher.js"></script>
-    <script type="module" crossorigin src="/assets/index-qEkImqZw.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CPUdWv4W.css">
+    <script type="module" crossorigin src="/assets/index-CIz_P2_-.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Z-wSDHbk.css">
   </head>
   <body>
     <div id="root"></div>
